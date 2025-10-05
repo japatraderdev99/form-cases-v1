@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Formulário de Coleta de Case - F5 Estratégia</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Roboto', sans-serif;
+            background-color: #F0EBF8; /* Fundo roxo claro, similar ao Google Forms */
+        }
+        .form-container {
+            max-width: 800px;
+            margin: 40px auto;
+            background-color: #FFFFFF;
+            border-radius: 8px;
+            border-top: 10px solid #673AB7; /* Borda roxa escura */
+        }
+        .form-header {
+            padding: 24px;
+            border-bottom: 1px solid #E0E0E0;
+        }
+        .form-section {
+            background-color: #FFFFFF;
+            margin: 16px;
+            padding: 24px;
+            border-radius: 8px;
+            border: 1px solid #DADCE0;
+            transition: box-shadow 0.3s;
+        }
+        .form-section:focus-within {
+            border-color: #673AB7;
+            box-shadow: 0 0 0 2px rgba(103, 58, 183, 0.2);
+        }
+        .form-question-title {
+            font-size: 16px;
+            font-weight: 500;
+            color: #202124;
+            margin-bottom: 16px;
+        }
+        .input-field {
+            width: 100%;
+            padding: 10px;
+            border: none;
+            border-bottom: 1px solid #BDBDBD;
+            font-size: 14px;
+            outline: none;
+            transition: border-bottom 0.3s;
+        }
+        .input-field:focus {
+            border-bottom: 2px solid #673AB7;
+        }
+        .radio-option, .checkbox-option {
+            display: flex;
+            align-items: center;
+            margin-bottom: 12px;
+            cursor: pointer;
+        }
+        .radio-option input, .checkbox-option input {
+            margin-right: 12px;
+        }
+        textarea.input-field {
+            resize: vertical;
+            min-height: 80px;
+        }
+        .submit-btn {
+            background-color: #673AB7;
+            color: white;
+            padding: 10px 24px;
+            border-radius: 4px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        .submit-btn:hover {
+            background-color: #5E35B1;
+        }
+        .add-month-btn {
+            background-color: #f1f3f4;
+            color: #673AB7;
+            padding: 8px 16px;
+            border-radius: 4px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: background-color 0.3s;
+            border: 1px solid #DADCE0;
+        }
+        .add-month-btn:hover {
+            background-color: #e8eaed;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="form-container shadow-lg">
+        <div class="form-header">
+            <h1 class="text-3xl font-bold text-gray-800">📋 Formulário de Coleta de Case - F5 Estratégia</h1>
+            <p class="mt-4 text-gray-600">
+                <strong>INSTRUÇÕES PARA O GESTOR DE TRÁFEGO:</strong><br>
+                Preencha todas as seções com o máximo de detalhes possível. Quanto mais informações, melhor o storytelling do case. Se não souber algum dado exato, coloque uma estimativa e sinalize com "(aprox.)".
+            </p>
+        </div>
+
+        <form id="case-form" class="p-4" action="https://formspree.io/f/mldpngzw" method="POST">
+            <!-- SEÇÃO 1: IDENTIFICAÇÃO DO CLIENTE -->
+            <div class="form-section">
+                <h2 class="form-question-title text-xl border-b pb-2 mb-4">SEÇÃO 1: IDENTIFICAÇÃO DO CLIENTE</h2>
+                <div class="mb-6">
+                    <label for="nome_clinica" class="form-question-title">Nome da Clínica:</label>
+                    <input type="text" id="nome_clinica" name="nome_clinica" class="input-field" placeholder="Digite o nome completo">
+                </div>
+                <div class="mb-6">
+                    <label for="cidade_estado" class="form-question-title">Cidade/Estado:</label>
+                    <input type="text" id="cidade_estado" name="cidade_estado" class="input-field" placeholder="Ex: Florianópolis/SC">
+                </div>
+                <div class="mb-6">
+                    <p class="form-question-title">Tipo de Clínica:</p>
+                    <div class="space-y-3">
+                        <label class="radio-option"><input type="radio" name="tipo_clinica" value="geral"> Clínica Odontológica Geral</label>
+                        <label class="radio-option"><input type="radio" name="tipo_clinica" value="ortodontia"> Ortodontia Especializada</label>
+                        <label class="radio-option"><input type="radio" name="tipo_clinica" value="implantodontia"> Implantodontia</label>
+                        <label class="radio-option"><input type="radio" name="tipo_clinica" value="odontopediatria"> Odontopediatria</label>
+                        <label class="radio-option"><input type="radio" name="tipo_clinica" value="hof"> Harmonização Facial</label>
+                        <label class="radio-option"><input type="radio" name="tipo_clinica" value="franquia"> Franquia Odontológica</label>
+                        <div class="flex items-center">
+                           <label class="radio-option mr-2"><input type="radio" name="tipo_clinica" value="outro"> Outro:</label>
+                           <input type="text" name="tipo_clinica_outro" class="input-field flex-1" placeholder="Especifique">
+                        </div>
+                    </div>
+                </div>
+                <div class="mb-6">
+                    <p class="form-question-title">Perfil do Cliente (marque o principal):</p>
+                    <div class="space-y-3">
+                        <label class="radio-option"><input type="radio" name="perfil_cliente" value="pequena"> Clínica pequena/em crescimento (1-3 cadeiras)</label>
+                        <label class="radio-option"><input type="radio" name="perfil_cliente" value="media"> Clínica média estabelecida (4-8 cadeiras)</label>
+                        <label class="radio-option"><input type="radio" name="perfil_cliente" value="grande"> Clínica grande/múltiplas unidades (9+ cadeiras)</label>
+                        <label class="radio-option"><input type="radio" name="perfil_cliente" value="referencia"> Profissional referência/autoridade local</label>
+                        <label class="radio-option"><input type="radio" name="perfil_cliente" value="saindo_franquia"> Saindo de franquia/mudança de bandeira</label>
+                    </div>
+                </div>
+                 <div class="mb-6">
+                    <label for="tempo_parceria" class="form-question-title">Tempo de parceria com a f5:</label>
+                    <input type="number" id="tempo_parceria" name="tempo_parceria" class="input-field" placeholder="Em meses">
+                </div>
+            </div>
+
+            <!-- SEÇÃO 2: CENÁRIO ANTES DA F5 -->
+            <div class="form-section">
+                <h2 class="form-question-title text-xl border-b pb-2 mb-4">SEÇÃO 2: CENÁRIO ANTES DA F5 (O PROBLEMA)</h2>
+                 <div class="mb-6">
+                    <p class="form-question-title">Qual era a principal dor/desafio do cliente antes de nos contratar? (Marque todos que se aplicam)</p>
+                    <div class="space-y-3">
+                        <label class="checkbox-option"><input type="checkbox" name="dor[]" value="agenda_vaga"> Agenda com horários vagos</label>
+                        <label class="checkbox-option"><input type="checkbox" name="dor[]" value="faturamento_instavel"> Faturamento instável/imprevisível</label>
+                        <label class="checkbox-option"><input type="checkbox" name="dor[]" value="leads_desqualificados"> Leads desqualificados</label>
+                        <label class="checkbox-option"><input type="checkbox" name="dor[]" value="conversao_baixa"> Taxa de conversão baixa</label>
+                        <label class="checkbox-option"><input type="checkbox" name="dor[]" value="cac_alto"> CAC muito alto</label>
+                        <label class="checkbox-option"><input type="checkbox" name="dor[]" value="equipe_despreparada"> Equipe comercial despreparada</label>
+                        <label class="checkbox-option"><input type="checkbox" name="dor[]" value="sem_retorno"> Marketing sem retorno claro</label>
+                        <label class="checkbox-option"><input type="checkbox" name="dor[]" value="dependencia_indicacoes"> Dependência de indicações</label>
+                        <label class="checkbox-option"><input type="checkbox" name="dor[]" value="medo_expandir"> Queria expandir mas tinha medo</label>
+                        <label class="checkbox-option"><input type="checkbox" name="dor[]" value="perdeu_fluxo_franquia"> Saiu de franquia e perdeu fluxo</label>
+                        <div class="flex items-center">
+                           <label class="checkbox-option mr-2"><input type="checkbox" name="dor[]" value="outro"> Outro:</label>
+                           <input type="text" name="dor_outro" class="input-field flex-1" placeholder="Especifique">
+                        </div>
+                    </div>
+                </div>
+                <div class="mb-6">
+                    <label for="faturamento_antes" class="form-question-title">Faturamento médio ANTES da f5:</label>
+                    <input type="text" id="faturamento_antes" name="faturamento_antes" class="input-field" placeholder="R$ /mês">
+                </div>
+                <div class="mb-6">
+                    <p class="form-question-title">Como o cliente chegou até a f5?</p>
+                    <div class="space-y-3">
+                         <label class="radio-option"><input type="radio" name="origem_cliente" value="indicacao"> Indicação</label>
+                         <label class="radio-option"><input type="radio" name="origem_cliente" value="anuncio"> Anúncio</label>
+                         <label class="radio-option"><input type="radio" name="origem_cliente" value="redes_sociais"> Redes sociais</label>
+                         <label class="radio-option"><input type="radio" name="origem_cliente" value="google"> Google</label>
+                         <label class="radio-option"><input type="radio" name="origem_cliente" value="evento"> Evento/Palestra</label>
+                         <div class="flex items-center">
+                            <label class="radio-option mr-2"><input type="radio" name="origem_cliente" value="outro"> Outro:</label>
+                            <input type="text" name="origem_cliente_outro" class="input-field flex-1" placeholder="Especifique">
+                         </div>
+                    </div>
+                </div>
+                <div class="mb-6">
+                     <p class="form-question-title">O cliente já havia tentado marketing digital antes?</p>
+                     <div class="space-y-3">
+                        <label class="radio-option"><input type="radio" name="mkt_anterior" value="outra_agencia"> Sim, com outra agência (resultados ruins)</label>
+                        <label class="radio-option"><input type="radio" name="mkt_anterior" value="interno"> Sim, internamente (não deu certo)</label>
+                        <label class="radio-option"><input type="radio" name="mkt_anterior" value="primeira_vez"> Não, primeira vez</label>
+                     </div>
+                </div>
+            </div>
+
+            <!-- SEÇÃO 3: DADOS DE PERFORMANCE -->
+            <div class="form-section">
+                <h2 class="form-question-title text-xl border-b pb-2 mb-4">SEÇÃO 3: DADOS DE PERFORMANCE (NÚCLEO DO CASE)</h2>
+                <div class="mb-6 bg-gray-50 p-4 rounded-md">
+                    <p class="form-question-title">PERÍODO DE ANÁLISE</p>
+                    <div class="grid md:grid-cols-3 gap-4">
+                        <div>
+                            <label for="data_inicio">Data de início:</label>
+                            <input type="date" id="data_inicio" name="data_inicio" class="input-field">
+                        </div>
+                        <div>
+                            <label for="data_fim">Data de fim:</label>
+                            <input type="date" id="data_fim" name="data_fim" class="input-field">
+                        </div>
+                         <div>
+                            <label for="meses_analisados">Total de meses analisados:</label>
+                            <input type="number" id="meses_analisados" name="meses_analisados" class="input-field">
+                        </div>
+                    </div>
+                </div>
+                <div id="meses-container">
+                    <!-- Template do Mês será clonado aqui -->
+                </div>
+                 <div class="mt-4 text-center">
+                    <button type="button" id="add-month-btn" class="add-month-btn">Adicionar Mês</button>
+                </div>
+            </div>
+
+            <!-- SEÇÃO 4: ESTRATÉGIA APLICADA -->
+            <div class="form-section">
+                <h2 class="form-question-title text-xl border-b pb-2 mb-4">SEÇÃO 4: ESTRATÉGIA APLICADA (O QUE FIZEMOS)</h2>
+                <p class="form-question-title">Pilares da Metodologia CHAVI utilizados: (Marque todos que se aplicam)</p>
+                <div class="grid md:grid-cols-2 gap-8">
+                    <!-- C - CAMPANHA -->
+                    <div class="bg-gray-50 p-4 rounded-md">
+                        <h3 class="font-bold text-lg mb-2">C - CAMPANHA</h3>
+                        <label class="checkbox-option"><input type="checkbox" name="estrategia_c[]" value="pesquisa_mercado"> Pesquisa de mercado local</label>
+                        <label class="checkbox-option"><input type="checkbox" name="estrategia_c[]" value="definicao_publico"> Definição de público-alvo específico</label>
+                        <label class="checkbox-option"><input type="checkbox" name="estrategia_c[]" value="mapa_mental"> Mapa mental estratégico</label>
+                        <label class="checkbox-option"><input type="checkbox" name="estrategia_c[]" value="criativos"> Criativos especializados</label>
+                        <div class="flex items-center mt-2">
+                           <label class="checkbox-option mr-2"><input type="checkbox" name="estrategia_c[]" value="outro"> Outro:</label>
+                           <input type="text" name="estrategia_c_outro" class="input-field flex-1">
+                        </div>
+                    </div>
+                    <!-- H - HUMANIZAÇÃO -->
+                    <div class="bg-gray-50 p-4 rounded-md">
+                        <h3 class="font-bold text-lg mb-2">H - HUMANIZAÇÃO</h3>
+                        <label class="checkbox-option"><input type="checkbox" name="estrategia_h[]" value="curadoria_videos"> Curadoria de vídeos</label>
+                        <label class="checkbox-option"><input type="checkbox" name="estrategia_h[]" value="roteiros"> Roteiros personalizados</label>
+                        <label class="checkbox-option"><input type="checkbox" name="estrategia_h[]" value="gravacao_dentistas"> Gravação com dentistas</label>
+                        <label class="checkbox-option"><input type="checkbox" name="estrategia_h[]" value="depoimentos"> Depoimentos de pacientes</label>
+                         <div class="flex items-center mt-2">
+                           <label class="checkbox-option mr-2"><input type="checkbox" name="estrategia_h[]" value="outro"> Outro:</label>
+                           <input type="text" name="estrategia_h_outro" class="input-field flex-1">
+                        </div>
+                    </div>
+                    <!-- A - ANÚNCIOS PAGOS -->
+                    <div class="bg-gray-50 p-4 rounded-md">
+                        <h3 class="font-bold text-lg mb-2">A - ANÚNCIOS PAGOS</h3>
+                        <label class="checkbox-option"><input type="checkbox" name="estrategia_a[]" value="meta_ads"> Meta Ads (Facebook/Instagram)</label>
+                        <label class="checkbox-option"><input type="checkbox" name="estrategia_a[]" value="google_ads"> Google Ads</label>
+                        <label class="checkbox-option"><input type="checkbox" name="estrategia_a[]" value="youtube_ads"> YouTube Ads</label>
+                        <label class="checkbox-option"><input type="checkbox" name="estrategia_a[]" value="tiktok_ads"> TikTok Ads</label>
+                         <div class="flex items-center mt-2">
+                           <label class="checkbox-option mr-2"><input type="checkbox" name="estrategia_a[]" value="outro"> Outro:</label>
+                           <input type="text" name="estrategia_a_outro" class="input-field flex-1">
+                        </div>
+                    </div>
+                    <!-- V - VENDAS E MONITORAMENTO -->
+                    <div class="bg-gray-50 p-4 rounded-md">
+                        <h3 class="font-bold text-lg mb-2">V - VENDAS E MONITORAMENTO</h3>
+                        <label class="checkbox-option"><input type="checkbox" name="estrategia_v[]" value="funil_comercial"> Estruturação do funil comercial</label>
+                        <label class="checkbox-option"><input type="checkbox" name="estrategia_v[]" value="crm"> Integração com CRM (RD Station)</label>
+                        <label class="checkbox-option"><input type="checkbox" name="estrategia_v[]" value="treinamento_vendas"> Treinamento da equipe de vendas</label>
+                        <label class="checkbox-option"><input type="checkbox" name="estrategia_v[]" value="acompanhamento_semanal"> Acompanhamento semanal</label>
+                         <div class="flex items-center mt-2">
+                           <label class="checkbox-option mr-2"><input type="checkbox" name="estrategia_v[]" value="outro"> Outro:</label>
+                           <input type="text" name="estrategia_v_outro" class="input-field flex-1">
+                        </div>
+                    </div>
+                    <!-- I - INTELIGÊNCIA DE DADOS -->
+                     <div class="bg-gray-50 p-4 rounded-md col-span-1 md:col-span-2">
+                        <h3 class="font-bold text-lg mb-2">I - INTELIGÊNCIA DE DADOS</h3>
+                        <label class="checkbox-option"><input type="checkbox" name="estrategia_i[]" value="bi"> BI personalizado</label>
+                        <label class="checkbox-option"><input type="checkbox" name="estrategia_i[]" value="relatorios_semanais"> Relatórios semanais</label>
+                        <label class="checkbox-option"><input type="checkbox" name="estrategia_i[]" value="otimizacoes_dados"> Otimizações baseadas em dados</label>
+                        <label class="checkbox-option"><input type="checkbox" name="estrategia_i[]" value="analise_metricas"> Análise de métricas em tempo real</label>
+                         <div class="flex items-center mt-2">
+                           <label class="checkbox-option mr-2"><input type="checkbox" name="estrategia_i[]" value="outro"> Outro:</label>
+                           <input type="text" name="estrategia_i_outro" class="input-field flex-1">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SEÇÃO 5: TRANSFORMAÇÃO E RESULTADOS -->
+            <div class="form-section">
+                <h2 class="form-question-title text-xl border-b pb-2 mb-4">SEÇÃO 5: TRANSFORMAÇÃO E RESULTADOS (O DEPOIS)</h2>
+                 <div class="mb-6 bg-gray-50 p-4 rounded-md">
+                    <p class="form-question-title">Resumo do resultado final:</p>
+                    <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-4">
+                        <div><label>Investimento Total:</label><input type="text" name="resumo_investimento" class="input-field" placeholder="R$"></div>
+                        <div><label>Faturamento Total:</label><input type="text" name="resumo_faturamento" class="input-field" placeholder="R$"></div>
+                        <div><label>Lucro Líquido:</label><input type="text" name="resumo_lucro" class="input-field" placeholder="R$"></div>
+                        <div><label>ROI Médio:</label><input type="text" name="resumo_roi" class="input-field" placeholder="%"></div>
+                    </div>
+                </div>
+                 <div class="mb-6 bg-gray-50 p-4 rounded-md">
+                    <p class="form-question-title">Principais conquistas (evolução):</p>
+                    <div class="grid md:grid-cols-2 gap-4">
+                        <div><label>Ticket Médio:</label><div class="flex items-center">De <input type="text" name="evolucao_tm_de" class="input-field mx-2" placeholder="R$"> para <input type="text" name="evolucao_tm_para" class="input-field ml-2" placeholder="R$"></div></div>
+                        <div><label>Taxa de Comparecimento:</label><div class="flex items-center">De <input type="text" name="evolucao_tc_de" class="input-field mx-2" placeholder="%"> para <input type="text" name="evolucao_tc_para" class="input-field ml-2" placeholder="%"></div></div>
+                        <div><label>CPL:</label><div class="flex items-center">De <input type="text" name="evolucao_cpl_de" class="input-field mx-2" placeholder="R$"> para <input type="text" name="evolucao_cpl_para" class="input-field ml-2" placeholder="R$"></div></div>
+                        <div><label>Faturamento Mensal:</label><div class="flex items-center">De <input type="text" name="evolucao_fat_de" class="input-field mx-2" placeholder="R$"> para <input type="text" name="evolucao_fat_para" class="input-field ml-2" placeholder="R$"></div></div>
+                    </div>
+                </div>
+                <div class="mb-6">
+                    <label for="resultado_surpreendente" class="form-question-title">Qual foi o resultado mais surpreendente/inesperado?</label>
+                    <textarea id="resultado_surpreendente" name="resultado_surpreendente" class="input-field"></textarea>
+                </div>
+                <div class="mb-6">
+                    <label for="marco_importante" class="form-question-title">O cliente atingiu algum marco importante? (Ex: abriu segunda unidade, contratou mais dentistas, etc.)</label>
+                    <textarea id="marco_importante" name="marco_importante" class="input-field"></textarea>
+                </div>
+            </div>
+
+            <!-- SEÇÃO 6: DEPOIMENTO E STORYTELLING -->
+            <div class="form-section">
+                <h2 class="form-question-title text-xl border-b pb-2 mb-4">SEÇÃO 6: DEPOIMENTO E STORYTELLING</h2>
+                <div class="mb-6">
+                    <label for="depoimento_cliente" class="form-question-title">O cliente deu algum depoimento ou feedback? (Cole aqui exatamente como ele falou - WhatsApp, e-mail, áudio transcrito)</label>
+                    <textarea id="depoimento_cliente" name="depoimento_cliente" class="input-field"></textarea>
+                </div>
+                <div class="mb-6">
+                    <label for="momento_virada" class="form-question-title">Houve algum momento de "virada" ou insight importante na jornada?</label>
+                    <textarea id="momento_virada" name="momento_virada" class="input-field"></textarea>
+                </div>
+                 <div class="mb-6">
+                    <label for="medo_cliente" class="form-question-title">Qual era o maior medo/objeção do cliente no início?</label>
+                    <textarea id="medo_cliente" name="medo_cliente" class="input-field"></textarea>
+                </div>
+                 <div class="mb-6">
+                    <label for="superacao_medo" class="form-question-title">Como esse medo foi superado?</label>
+                    <textarea id="superacao_medo" name="superacao_medo" class="input-field"></textarea>
+                </div>
+            </div>
+
+            <!-- SEÇÃO 7: CONTEXTO ADICIONAL -->
+            <div class="form-section">
+                <h2 class="form-question-title text-xl border-b pb-2 mb-4">SEÇÃO 7: CONTEXTO ADICIONAL</h2>
+                 <div class="mb-6">
+                    <label for="contexto_mercado" class="form-question-title">O mercado local tem alguma particularidade? (Ex: muita concorrência, cidade pequena, perfil de público específico)</label>
+                    <textarea id="contexto_mercado" name="contexto_mercado" class="input-field"></textarea>
+                </div>
+                 <div class="mb-6">
+                    <label for="contexto_desafio" class="form-question-title">Houve algum desafio específico que precisamos superar?</label>
+                    <textarea id="contexto_desafio" name="contexto_desafio" class="input-field"></textarea>
+                </div>
+                <div class="mb-6">
+                     <p class="form-question-title">Tem alguma foto/print de relatório que podemos usar?</p>
+                     <div class="space-y-3">
+                        <label class="radio-option"><input type="radio" name="tem_anexo" value="sim"> Sim (anexar)</label>
+                        <label class="radio-option"><input type="radio" name="tem_anexo" value="nao"> Não</label>
+                     </div>
+                </div>
+                <div class="mb-6">
+                     <p class="form-question-title">Esse case pode ser publicado com o nome da clínica?</p>
+                     <div class="space-y-3">
+                        <label class="radio-option"><input type="radio" name="publicar_nome" value="sim"> Sim, pode identificar</label>
+                        <label class="radio-option"><input type="radio" name="publicar_nome" value="nao"> Não, manter anônimo</label>
+                     </div>
+                </div>
+            </div>
+            
+            <div class="mt-8 px-4 py-6 flex justify-end">
+                <button type="submit" class="submit-btn">Enviar Formulário</button>
+            </div>
+        </form>
+    </div>
+
+    <!-- Template para os meses (escondido) -->
+    <template id="month-template">
+        <div class="month-data-section mb-6 border-t pt-6 mt-6">
+            <h3 class="font-bold text-lg mb-4">MÊS X (TÍTULO)</h3>
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
+                 <div><label>Mês/Ano:</label><input type="text" name="mes_ano[]" class="input-field" placeholder="Ex: 01/2024"></div>
+                 <div><label>Investimento em Tráfego:</label><input type="text" name="investimento[]" class="input-field" placeholder="R$"></div>
+                 <div><label>Leads Gerados:</label><input type="number" name="leads[]" class="input-field"></div>
+                 <div><label>CPL (Custo por Lead):</label><input type="text" name="cpl[]" class="input-field" placeholder="R$"></div>
+                 <div><label>Agendamentos:</label><input type="number" name="agendamentos[]" class="input-field"></div>
+                 <div><label>Comparecimentos:</label><input type="number" name="comparecimentos[]" class="input-field"></div>
+                 <div><label>Fechamentos/Vendas:</label><input type="number" name="fechamentos[]" class="input-field"></div>
+                 <div><label>Faturamento Total:</label><input type="text" name="faturamento_mes[]" class="input-field" placeholder="R$"></div>
+                 <div><label>Ticket Médio:</label><input type="text" name="ticket_medio[]" class="input-field" placeholder="R$ (auto)" disabled></div>
+                 <div><label>Taxa de Comparecimento:</label><input type="text" name="taxa_comparecimento[]" class="input-field" placeholder="% (auto)" disabled></div>
+                 <div class="md:col-span-1 lg:col-span-1"><label>ROI:</label><input type="text" name="roi_mes[]" class="input-field" placeholder="% (auto)" disabled></div>
+            </div>
+             <div class="mt-4">
+                <label class="form-question-title">Principal ação realizada neste mês:</label>
+                <textarea name="acao_mes[]" class="input-field"></textarea>
+            </div>
+        </div>
+    </template>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const addMonthBtn = document.getElementById('add-month-btn');
+            const monthsContainer = document.getElementById('meses-container');
+            const monthTemplate = document.getElementById('month-template');
+            let monthCounter = 0;
+            const monthTitles = ["ESTRUTURAÇÃO", "OTIMIZAÇÃO", "CONSOLIDAÇÃO"];
+
+            function addMonth() {
+                monthCounter++;
+                const newMonth = monthTemplate.content.cloneNode(true);
+                const title = newMonth.querySelector('h3');
+                
+                let monthTitleText = monthTitles[monthCounter - 1] || `MÊS ${monthCounter}`;
+                title.textContent = `MÊS ${monthCounter} (${monthTitleText})`;
+                
+                monthsContainer.appendChild(newMonth);
+            }
+
+            addMonthBtn.addEventListener('click', addMonth);
+            
+            // Adicionar os 3 meses iniciais por padrão
+            addMonth();
+            addMonth();
+            addMonth();
+
+            // Lógica para lidar com o envio do formulário
+            const form = document.getElementById('case-form');
+            form.addEventListener('submit', function(event) {
+                // Removido o event.preventDefault() para permitir o envio para o Formspree.
+                // O Formspree irá redirecionar para uma página de "obrigado" após o envio.
+                // O alert foi removido para não interferir.
+            });
+        });
+    </script>
+
+</body>
+</html>
+
